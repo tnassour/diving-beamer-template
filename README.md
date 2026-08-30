@@ -29,11 +29,14 @@ underline), echoing the red line under FFESSM's own wave logo.
 % FFESSM logo only:
 \usepackage{beamerthemeUnderwater}
 
-% FFESSM logo + optional CST logo:
-\usepackage[cst]{beamerthemeUnderwater}
+% FFESSM logo + optional Club logo:
+\usepackage[clublogo]{beamerthemeUnderwater}
 
-\ffessmlogo{images/ffessm-logo.png}
-\clublogo{images/cst-logo.png}   % only read/shown if [cst] option is set
+% Remove white background cards behind the logos:
+\usepackage[clublogo, transparentlogo]{beamerthemeUnderwater}
+
+\ffessmlogo{images/logo_ffessm.png}
+\clublogo{images/logo_cst.png}   % only read/shown if [clublogo] option is set
 
 \title{Your title}
 \subtitle{Your subtitle}

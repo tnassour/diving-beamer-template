@@ -34,14 +34,14 @@
 %% -------------------------------------------------------------
 %% Package option: [cst] enables the optional second logo slot
 %% -------------------------------------------------------------
-\newtoggle{uw@showcst}
-\togglefalse{uw@showcst}
+\newtoggle{uw@showclublogo}
+\togglefalse{uw@showclublogo}
 
 \newtoggle{uw@transparentlogos}
 \togglefalse{uw@transparentlogos}
 
-\DeclareOption{cst}{\toggletrue{uw@showcst}}
-\DeclareOption{logotransparent}{\toggletrue{uw@transparentlogos}}
+\DeclareOption{showclublogo}{\toggletrue{uw@showclublogo}}
+\DeclareOption{transparentlogo}{\toggletrue{uw@transparentlogos}}
 \DeclareOption*{\PackageWarning{beamerthemeUnderwater}{Unknown option '\CurrentOption'}}
 \ProcessOptions\relax
 
@@ -200,7 +200,7 @@
   \begin{beamercolorbox}[wd=\paperwidth,ht=3.1ex,dp=1.3ex,leftskip=1.1em,rightskip=1.1em]{footline}
     \footnotesize\insertshorttitle
     \hfill
-    \iftoggle{uw@showcst}{\uw@logochip{\uw@clublogo}{1.7ex}\hspace{0.5em}}{}%
+    \iftoggle{uw@showclublogo}{\uw@logochip{\uw@clublogo}{1.7ex}\hspace{0.5em}}{}%
     \uw@logochip{\uw@ffessmlogo}{1.7ex}%
     \hspace{0.9em}\insertframenumber\,/\,\inserttotalframenumber
   \end{beamercolorbox}
@@ -212,7 +212,7 @@
 \setbeamertemplate{title page}{
 \begin{tikzpicture}[remember picture, overlay]
   \node[anchor=north east, xshift=-1.1em, yshift=-1em] at (current page.north east) {%
-    \iftoggle{uw@showcst}{%
+    \iftoggle{uw@showclublogo}{%
       \uw@logochip{\uw@ffessmlogo}{1.9cm}\hspace{0.6em}\uw@logochip{\uw@clublogo}{1.9cm}%
     }{%
       \uw@logochip{\uw@ffessmlogo}{1.9cm}%
