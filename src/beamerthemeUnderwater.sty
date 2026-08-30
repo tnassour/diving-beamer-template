@@ -177,15 +177,35 @@
 %% -------------------------------------------------------------
 %% Frame title: flat, left-aligned, accent marker + thin rule
 %% -------------------------------------------------------------
+% Redefines how Beamer builds the header (title section) for every slide
 \setbeamertemplate{frametitle}{
-  \vspace{10pt}
+  
+  % Adds 10 points of vertical space at the very top of the slide
+  \vspace{5pt}
+  % Pushes everything to the right by 1.1em to create a left margin. 
+  % The '%' at the end stops LaTeX from adding an invisible extra space.
   \hspace{1.1em}%
+  % Draws the teal accent square (0.9em width by 0.9em height), 
+  % then adds a small horizontal gap (0.55em) before the text begins.
   \textcolor{uwAccent}{\rule{0.9em}{0.9em}}\hspace{0.55em}%
+  % Sets the custom font, size, and color, injects the slide's main title 
+  % (\insertframetitle), and forces a line break (\par).
   {\uwheadingfont\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par
+  % Checks if a subtitle exists. (Note: \empty is what causes the extra space bug 
+  % you noticed earlier because Beamer leaves subtitles as \@empty, not \empty).
+  % The \else means "if the subtitle is NOT empty, do the following:"
   \ifx\insertframesubtitle\empty\else
+    % Indents the subtitle by 2.55em so it aligns with the main text (bypassing the square),
+    % applies smaller font/color, injects the subtitle text, and forces a line break (\par).
     \hspace{2.55em}{\small\usebeamercolor[fg]{subtitle}\insertframesubtitle}\par
+  % Ends the if-condition block
   \fi
+  \vspace{-15pt}
+  % Adds the 1.1em left margin again, then draws a thin line (0.6pt height).
+  % \dimexpr\paperwidth-2.2em dynamically calculates the line's width to span 
+  % the full screen minus the left and right margins (1.1em + 1.1em = 2.2em).
   \hspace{1.1em}\textcolor{uwAccent}{\rule{\dimexpr\paperwidth-2.2em}{0.6pt}}
+  % Adds a 4-point vertical gap below the line before your main slide content begins.
   \vspace{4pt}
 }
 
