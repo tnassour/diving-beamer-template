@@ -213,7 +213,15 @@
 %% Footline: slim accent progress bar + meta row with logo chips
 %% -------------------------------------------------------------
 \setbeamertemplate{footline}{
-  \pgfmathsetmacro{\uwprog}{\insertframenumber/\inserttotalframenumber}
+  % On a fresh compile (no .aux yet), \inserttotalframenumber defaults to 1
+  % while \insertframenumber keeps counting up: guard against that ratio
+  % exceeding 1, which would otherwise blow up the rule's width past TeX's
+  % maximum dimension a few frames in.
+  \ifnum\insertframenumber>\inserttotalframenumber
+    \def\uwprog{1}%
+  \else
+    \pgfmathsetmacro{\uwprog}{\insertframenumber/\inserttotalframenumber}%
+  \fi
   \begin{beamercolorbox}[wd=\paperwidth,ht=2pt,dp=0pt]{progress bar}
     \color{uwAccent}\rule{\uwprog\paperwidth}{2pt}%
   \end{beamercolorbox}
