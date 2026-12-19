@@ -74,6 +74,12 @@
 \setbeamercolor{footline}{fg=uwMuted, bg=uwBg}
 \setbeamercolor{page number in head/foot}{fg=uwMuted}
 \setbeamercolor{progress bar}{fg=uwAccent, bg=uwPanel}
+% Table of contents: light text on the dark background, accent bullets,
+% and non-current sections dimmed (not hidden) when a TOC highlights one.
+\setbeamercolor{section in toc}{fg=uwText}
+\setbeamercolor{subsection in toc}{fg=uwMuted}
+\setbeamertemplate{section in toc}{\textcolor{uwAccent}{\raisebox{0.15ex}{\rule{1ex}{1ex}}}\hspace{0.6em}\inserttocsection\par}
+\setbeamertemplate{sections/subsections in toc shaded}[default][40]
 
 \setbeamerfont{title}{series=\bfseries, size=\LARGE}
 \setbeamerfont{subtitle}{series=\mdseries, shape=\itshape}
